@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#D91E26">
+<title>بايت | المنيو</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Kufi+Arabic:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+html, body { margin: 0; padding: 0; background: #fff; }
+body { font-family: "Noto Kufi Arabic", Tahoma, sans-serif; color: #251f21; }
+.page { max-width: 520px; margin: 0 auto; padding: 16px 16px 40px; }
+.bite-hero { background: #D91E26; color: #fff; text-align: center; padding: 32px 20px 28px; border-radius: 20px; margin-bottom: 18px; }
+.bite-logo { width: 72px; height: 72px; margin: 0 auto 10px; border-radius: 50%; background: #FFC72C; color: #D91E26; font-weight: 800; font-size: 46px; line-height: 66px; position: relative; }
+.bite-logo::after { content: ""; position: absolute; top: -6px; right: -4px; width: 26px; height: 26px; border-radius: 50%; background: #D91E26; }
+.bite-name { font-weight: 800; font-size: 34px; line-height: 1.3; }
+.bite-tag { color: #FFC72C; font-weight: 600; letter-spacing: .08em; direction: ltr; }
+.bite-slogan { margin-top: 6px; font-size: 15px; opacity: .95; }
+.bite-tabs { display: flex; gap: 8px; margin-bottom: 8px; }
+.bite-tab { flex: 1; min-height: 46px; border: 2px solid #D91E26; background: #fff; color: #D91E26; border-radius: 999px; font-family: inherit; font-weight: 700; font-size: 15px; cursor: pointer; }
+.bite-tab.is-on { background: #D91E26; color: #fff; }
+.bite-gt { font-weight: 700; font-size: 18px; line-height: 1.4; color: #D91E26; margin: 18px 0 4px; padding-bottom: 6px; border-bottom: 3px solid #FFC72C; display: inline-block; }
+.bite-item { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 14px 0; border-bottom: 1px solid #eae9ea; }
+.bite-it-name { font-weight: 700; font-size: 16px; color: #251f21; }
+.bite-it-detail { color: #585254; font-size: 13px; margin-top: 2px; }
+.bite-price { flex: none; background: #FFC72C; color: #251f21; font-weight: 800; border-radius: 999px; padding: 6px 14px; }
+.bite-note { text-align: center; color: #585254; font-size: 12px; margin: 22px 0 0; }
+</style>
+</head>
+<body>
+<div class="page">
+  <div class="bite-hero">
+    <div class="bite-logo" aria-hidden="true">b</div>
+    <div class="bite-name">بايت</div>
+    <div class="bite-tag">take a bite</div>
+    <div class="bite-slogan">جاهزين لأي حاجة</div>
+  </div>
+  <div class="bite-tabs" role="tablist" aria-label="أقسام المنيو">
+    <button type="button" role="tab" aria-selected="true" class="bite-tab is-on" data-cat="crepe">كريب</button>
+    <button type="button" role="tab" aria-selected="false" class="bite-tab" data-cat="pasta">باستا</button>
+    <button type="button" role="tab" aria-selected="false" class="bite-tab" data-cat="sandwich">ساندوتشات</button>
+  </div>
+  <div class="bite-body" id="menu-body"></div>
+  <p class="bite-note">منيو تجريبي، الأصناف والأسعار للتجربة فقط.</p>
+</div>
+<script>
+var menu = [
+  { id: 'crepe', groups: [
+    { title: 'كريب حلو', items: [
+      { name: 'كريب نوتيلا', detail: 'نوتيلا وموز', price: 60 },
+      { name: 'كريب لوتس', detail: 'كريمة لوتس وبسكويت مجروش', price: 65 },
+      { name: 'كريب فراولة', detail: 'فراولة وشوكولاتة بيضاء', price: 65 }
+    ] },
+    { title: 'كريب مالح', items: [
+      { name: 'كريب فراخ', detail: 'فراخ وصوص مشروم وجبنة موتزاريلا', price: 75 },
+      { name: 'كريب ميكس جبن', detail: 'موتزاريلا وشيدر ورومي', price: 70 },
+      { name: 'كريب سجق', detail: 'سجق وفلفل ألوان وجبنة', price: 75 }
+    ] }
+  ] },
+  { id: 'pasta', groups: [
+    { items: [
+      { name: 'باستا ألفريدو', detail: 'فراخ وكريمة وجبنة بارميزان', price: 85 },
+      { name: 'باستا ريد صوص', detail: 'صوص طماطم بالريحان وجبنة', price: 70 },
+      { name: 'باستا بينك صوص', detail: 'مزيج الكريمة والطماطم مع الفراخ', price: 85 },
+      { name: 'ماك آند تشيز', detail: 'مكرونة بصوص الجبنة السايح', price: 75 }
+    ] }
+  ] },
+  { id: 'sandwich', groups: [
+    { title: 'على عيش فينو', items: [
+      { name: 'فينو شيكن كريسبي', detail: 'فراخ مقرمشة وخس وصوص بايت', price: 60 },
+      { name: 'فينو برجر', detail: 'برجر مشوي وجبنة وصوص', price: 65 }
+    ] },
+    { title: 'على عيش كايزر', items: [
+      { name: 'كايزر ميكس جبن', detail: 'جبنة مشكلة سايحة وطماطم', price: 65 },
+      { name: 'كايزر سجق', detail: 'سجق وفلفل وبصل مشوي', price: 70 }
+    ] }
+  ] }
+];
+function esc(s) { var d = document.createElement('div'); d.textContent = s; return d.innerHTML; }
+function render(catId) {
+  var cat = menu.filter(function (c) { return c.id === catId; })[0];
+  var html = '';
+  cat.groups.forEach(function (g) {
+    html += '<section class="bite-group">';
+    if (g.title) html += '<h2 class="bite-gt">' + esc(g.title) + '</h2>';
+    g.items.forEach(function (it) {
+      html += '<div class="bite-item"><div class="bite-it-text"><div class="bite-it-name">' + esc(it.name) +
+        '</div><div class="bite-it-detail">' + esc(it.detail) + '</div></div>' +
+        '<div class="bite-price">' + it.price + ' ج</div></div>';
+    });
+    html += '</section>';
+  });
+  document.getElementById('menu-body').innerHTML = html;
+}
+var tabs = document.querySelectorAll('.bite-tab');
+tabs.forEach(function (t) {
+  t.addEventListener('click', function () {
+    tabs.forEach(function (x) { x.classList.remove('is-on'); x.setAttribute('aria-selected', 'false'); });
+    t.classList.add('is-on'); t.setAttribute('aria-selected', 'true');
+    render(t.getAttribute('data-cat'));
+  });
+});
+render('crepe');
+</script>
+</body>
+</html>
